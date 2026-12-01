@@ -17,3 +17,4 @@ sc.fit_predict(adjacency_matrix)
 # 2.3.6.1. Different linkage type: Ward, complete, average, and single linkage
 
 # 2.3.6.2. Visualization of cluster hierarchy
+# 2.3.6.3. Adding connectivity constraints
