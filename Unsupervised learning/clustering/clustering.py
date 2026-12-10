@@ -20,3 +20,4 @@ sc.fit_predict(adjacency_matrix)
 # 2.3.6.3. Adding connectivity constraints
 # 2.3.6.4. Varying the metric
 # 2.3.6.5. Bisecting K-Means
+# 2.3.7. DBSCAN
