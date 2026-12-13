@@ -22,3 +22,6 @@ sc.fit_predict(adjacency_matrix)
 # 2.3.6.5. Bisecting K-Means
 # 2.3.7. DBSCAN
 # 2.3.8. HDBSCAN
+# 2.3.8.1. Mutual Reachability Graph
+# 2.3.8.2. Hierarchical Clustering
+# 2.3.9. Optics
