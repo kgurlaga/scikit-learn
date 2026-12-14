@@ -25,3 +25,4 @@ sc.fit_predict(adjacency_matrix)
 # 2.3.8.1. Mutual Reachability Graph
 # 2.3.8.2. Hierarchical Clustering
 # 2.3.9. Optics
+# 2.3.10. BIRCH
