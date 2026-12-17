@@ -26,3 +26,27 @@ sc.fit_predict(adjacency_matrix)
 # 2.3.8.2. Hierarchical Clustering
 # 2.3.9. Optics
 # 2.3.10. BIRCH
+# 2.3.11. Clustering performance evaluation
+# 2.3.11.1. Rand Index
+from sklearn import metrics
+labels_true = [0, 0, 0, 1, 1, 1]
+labels_pred = [0, 0, 1, 1, 2, 2]
+metrics.rand_score(labels_true, labels_pred)
+
+metrics.adjusted_rand_score(labels, true, labels_pred)
+
+labels_pred = [1, 1, 0, 0, 3, 3]
+metrics.rand_score(labels_true, labels_pred)
+metrics.adjusted_rand_score(labels_true, labels_pred)
+
+metrics.rand_score(labels_pred, labels_true)
+metrics.adjusted_rand_score(labels_pred, labels_true)
+
+labels_pred = labels_true[:]
+metrics.rand_score(labels_true, labels_pred)
+metrics.adjusted_rand_score(labels_true, labels_pred)
+
+labels_true = [0, 0, 0, 0, 0, 0, 1, 1]
+labels_pred = [0, 1, 2, 3, 4, 5, 5, 6]
+metrics.rand_score(labels_true, labels_pred)
+metrics.adjusted_rand_score(labels_true, labels_pred)
