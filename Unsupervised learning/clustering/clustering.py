@@ -50,3 +50,60 @@ labels_true = [0, 0, 0, 0, 0, 0, 1, 1]
 labels_pred = [0, 1, 2, 3, 4, 5, 5, 6]
 metrics.rand_score(labels_true, labels_pred)
 metrics.adjusted_rand_score(labels_true, labels_pred)
+
+# 2.3.11.2. Mutual Information based scores
+from sklearn import metrics
+labels_true = [0, 0, 0, 1, 1, 1]
+labels_pred = [0, 0, 1, 1, 2, 2]
+
+metrics.adjusted_mutual_info_score(labels_true, labels_pred)
+
+metrics.adjusted_mutual_info_score(labels_pred, labels_true)
+
+labels_pred = labels_true[:]
+metrics.adjusted_mutual_info_score(labels_true, labels_pred)
+metrics.adjusted_mutual_info_score(labels_true, labels_pred)
+
+metrics.mutual_info_score(labels_true, labels_pred)
+
+labels_true = [0, 1, 2, 0, 3, 4, 5, 1]
+labels_pred = [1, 1, 0, 0, 2, 2, 2, 2]
+metrics.adjusted_mutual_info_score(labels_true, labels_pred)
+
+
+# 2.3.11.3. Homogeneity, completness and V-measure
+from sklearn import metrics
+labels_true = [0, 0, 0, 1, 1, 1]
+labels_pred = [0, 0, 1, 1, 2, 2]
+
+metrics.homogeneity_score(labels_true, labels_pred)
+metrics.completeness_score(labels_true, labels_pred)
+
+metrics.v_measure_score(labels_true, labels_pred)
+
+metrics.v_measure_score(labels_true, labels_pred, beta=0.6)
+metrics.v_measure_score(labels_true, labels_pred, beta=1.8)
+
+metrics.homogeneity_completeness_v_measure(labels_true, labels_pred)
+
+labels_pred = [0, 0, 0, 1, 2, 2]
+metrics.homogeneity_completeness_v_measure(labels_true, labels_pred)
+
+# 2.3.11.4. Fowlkes-Mallows scores
+from sklearn import metrics
+labels_true = [0, 0, 0, 1, 1, 1]
+labels_pred = [0, 0, 1, 1, 2, 2]
+
+metrics.fowlkes_mallows_score(labels_true, labels_pred)
+labels_pred = [1, 1, 0, 0, 3, 3]
+metrics.fowlkes_mallows_score(labels_true, labels_pred)
+
+labels_pred = labels_true[:]
+metrics.fowlkes_mallows_score(labels_true, labels_pred)
+
+labels_true = [0, 1, 2, 0, 3, 4, 5, 1]
+labels_pred = [1, 1, 0, 0, 2, 2, 2, 2]
+metrics.fowlkes_mallows_score(labels_true, labels_pred)
+
+
+
