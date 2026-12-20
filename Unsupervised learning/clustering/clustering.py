@@ -105,5 +105,17 @@ labels_true = [0, 1, 2, 0, 3, 4, 5, 1]
 labels_pred = [1, 1, 0, 0, 2, 2, 2, 2]
 metrics.fowlkes_mallows_score(labels_true, labels_pred)
 
+# 2.3.11.5. Silhouette Coefficient
+from sklearn import metrics
+from sklearn.metrics import pairwise_distances
+from sklearn import datasets
+X, y = datasets.load_iris(return_X_y=True)
+
+import numpy as np
+from sklearn.cluster import KMeans
+kmeans_model = KMeans(n_clusters=3, random_state=1).fit(X)
+labels = kmeans_model.labels_
+metrics.silhouette_score(X, labels, metric='euclidean')
+
 
 
