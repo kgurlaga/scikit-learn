@@ -117,5 +117,38 @@ kmeans_model = KMeans(n_clusters=3, random_state=1).fit(X)
 labels = kmeans_model.labels_
 metrics.silhouette_score(X, labels, metric='euclidean')
 
+# 2.3.11.6. Calinski_Harabasz Index
+from sklearn import metrics
+from sklearn.metrics import pairwise_distances
+from sklearn import datasets
+X, y = datasets.load_iris(return_X_y=True)
 
+import numpy as np
+from sklearn.cluster import KMeans
+kmeans_model = KMeans(n_clusters=3, random_state=1).fit(X)
+labels = kmeans_model.labels_
+metrics.calinski_harabasz_score(X, labels)
 
+# 2.3.11.7. Davies-Bouldin Index
+from sklearn import datasets
+iris = datasets.load_iris()
+X = iris.data
+from sklearn.cluster import KMeans
+from sklearn.metrics import davies_bouldin_score
+kmeans = KMeans(n_clusters=3, random_state=1).fit(X)
+labels = kmeans.labels_
+davies_bouldin_score(X, labels)
+
+# 2.3.11.8. Contingency Matrix
+from sklearn.metrics.cluster import contingency_matrix
+x = ["a", "a", "a", "b", "b", "b"]
+y = [0, 0, 1, 1, 2, 2]
+contingency_matrix(x, y)
+
+# 2.3.11.9. Pair Confusion Matrix
+from sklearn.metrics.cluster import pair_confusion_matrix
+pair_confusion_matrix([0, 0, 1, 1], [0, 0, 1, 1])
+pair_confusion_matrix([0, 0, 1, 1], [1, 1, 0, 0])
+pair_confusion_matrix([0, 0, 1, 2], [0, 0, 1, 1])
+pair_confusion_matrix([0, 0, 1, 1], [0, 0, 1, 2])
+pair_confusion_matrix([0, 0, 0, 0], [0, 1, 2, 3])
